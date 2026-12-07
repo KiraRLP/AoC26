@@ -1,3 +1,40 @@
+use std::collections::HashMap;
+use std::fs;
+
 fn main() {
     println!("Hello, world!");
+    day1_1();
+}
+fn day1_1() {
+    let input_file = fs::read_to_string("./src/Day1.txt");
+    let input: Vec<i32> = input_file.unwrap().lines().map(|x| x.parse().unwrap()).collect();
+    let mut dict = HashMap::<i32, i32>::new();
+    println!("Loop");
+    for i in input {
+        dict.entry(i).and_modify(|count|*count +=1).or_insert(1);
+
+    }
+    let mut big = [1000; 3];
+    let mut big_id = [1000; 3];
+    for entry in dict{
+        if entry.1 < big[0]{
+            big[2]  = big[1];
+            big[1] = big[0];
+            big[0] = entry.1;
+            big_id[2]  = big_id[1];
+            big_id[1] = big_id[0];
+            big_id[0] = entry.0;
+        }
+        else if entry.1< big[1] {
+            big[2]  = big[1];
+            big[1] = entry.1;
+            big_id[2]  = big_id[1];
+            big_id[1] = entry.0;
+        }
+        else if entry.1 < big[2] {
+            big[2]  = entry.1;
+            big_id[2]  = entry.0;
+        }
+    }
+    println!("{:?}", big_id[0]* big_id[1]* big_id[2]);
 }
