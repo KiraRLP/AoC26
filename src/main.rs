@@ -3,7 +3,9 @@ use std::fs;
 
 fn main() {
     println!("Hello, world!");
-    day1_1();
+    //day1_1();
+    day2_1(&*fs::read_to_string("./src/Day2_1.txt").unwrap());
+    day2_2(&*fs::read_to_string("./src/Day2_1.txt").unwrap());
 }
 fn day1_1() {
     let input_file = fs::read_to_string("./src/Day1.txt");
@@ -38,3 +40,58 @@ fn day1_1() {
     }
     println!("{:?}", big_id[0]* big_id[1]* big_id[2]);
 }
+
+
+fn day2_2(input: &str){
+    let mut counts = [0;6];
+    for c in input.chars(){
+        match c{
+            'r' => counts[0] += 1,
+            'v' => counts[1] += 1,
+            'b' => counts[2] += 1,
+            'g' => counts[3] += 1,
+            'y' => counts[4] += 1,
+            'o' => counts[5] += 1,
+            _ => panic!()
+        }
+    }
+    let  dif = 1;
+    let mut result = 1;
+    for i in counts{
+        result += i*6-dif;
+    }
+    println!("{}",result);
+}
+
+
+pub fn day2_1(input: &str) {
+    let result :u32 = std::iter::chain(
+        std::iter::once([b'r', input.as_bytes()[0]]),
+        input.as_bytes().array_windows().copied(),
+    )
+        .map(|[waypoint, target]| distance(waypoint, target))
+        .sum();
+    println!("{}", result);
+}
+
+fn distance(waypoint: u8, target: u8) -> u32 {
+    let distance = ((6 + index(target) - index(waypoint)) % 6).into();
+    if distance == 0 {
+        6
+    } else {
+        distance
+    }
+}
+
+fn index(color: u8) -> u8 {
+    match color {
+        b'r' => 0,
+        b'o' => 1,
+        b'y' => 2,
+        b'g' => 3,
+        b'b' => 4,
+        b'v' => 5,
+        _ => panic!(),
+    }
+}
+
