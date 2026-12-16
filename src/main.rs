@@ -1,5 +1,6 @@
 pub mod Day3;
 pub mod day4;
+pub mod day5;
 
 use std::collections::HashMap;
 use std::fs;
@@ -12,7 +13,11 @@ fn main() {
     //println!("{}",Day3::day3_1(&*fs::read_to_string("./src/Day3.txt").unwrap()));
     //println!("{}",Day3::day3_2(&*fs::read_to_string("./src/Day3.txt").unwrap()));
     //println!("{}", day4::day4_1(&*fs::read_to_string("./src/Day4.txt").unwrap()));
-    println!("{}", day4::day4_1(&*fs::read_to_string("./src/Day4.txt").unwrap().replace('\n', "")));
+    //println!("{}", day4::day4_1(&*fs::read_to_string("./src/Day4.txt").unwrap().replace('\n', "")));
+    //println!("{}", day5::day5_1(&*fs::read_to_string("./src/Day5.txt").unwrap()));
+    //println!("{}", day5::day5_1("[9] [*9] [/2] [1->9] [oct] [bksp]"));
+    println!("{}", day5::day5_2(&*fs::read_to_string("./src/Day5.txt").unwrap()));
+    println!("{}", day5::day5_2("[9] [*9] [/2] [1->9] [oct] [bksp]"));
 }
 fn day1_1() {
     let input_file = fs::read_to_string("./src/Day1.txt");
